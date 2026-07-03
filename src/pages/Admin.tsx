@@ -2,12 +2,14 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
 import { PageTransition } from '@/components/PageTransition'
+import { ExerciseManager } from '@/components/admin/ExerciseManager'
 import { ParticipantsList } from '@/components/admin/ParticipantsList'
 import { ProgressTable } from '@/components/admin/ProgressTable'
 import { UnlockControls } from '@/components/admin/UnlockControls'
 import { WorkshopCreator } from '@/components/admin/WorkshopCreator'
 import { useAdminSession } from '@/hooks/useAdminSession'
 import { useAdminWorkshopChannel } from '@/hooks/useAdminWorkshopChannel'
+import { useModules } from '@/hooks/useModules'
 import { useWorkshopAdmin } from '@/hooks/useWorkshopAdmin'
 import { useWorkshopProgress } from '@/hooks/useWorkshopProgress'
 import { supabase } from '@/lib/supabaseClient'
@@ -19,6 +21,7 @@ export function Admin() {
   const navigate = useNavigate()
   const { session } = useAdminSession()
   const { workshops, loading, error, createWorkshop, updateWorkshop } = useWorkshopAdmin()
+  const { modules } = useModules()
 
   const [selectedId, setSelectedId] = useState<string | null>(null)
 
@@ -101,6 +104,9 @@ export function Admin() {
             <ProgressTable rows={rows} connectedCount={connected.length} />
           </>
         )}
+
+        {/* Gestión de ejercicios: independiente del workshop (currículum global) */}
+        {modules.length > 0 && <ExerciseManager modules={modules} />}
       </div>
     </PageTransition>
   )

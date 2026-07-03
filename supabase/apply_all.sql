@@ -58,6 +58,7 @@ create table if not exists exercises (
   type            exercise_type not null,
   title           text,
   prompt          text        not null,
+  config          jsonb       not null default '{}'::jsonb,
   expected_answer jsonb,
   created_at      timestamptz not null default now(),
   unique (module_id, order_index)

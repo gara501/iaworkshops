@@ -1,0 +1,110 @@
+/* Estilos funcionales de ejercicios (lado participante). Sin pulir. */
+
+.exercise-card {
+  border: 1px solid #e2e2e2;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.exercise-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.exercise-prompt {
+  margin: 0 0 1rem;
+  white-space: pre-wrap;
+}
+
+.opt-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.opt-row.correct {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+.opt-row.incorrect {
+  border-color: #ef4444;
+  background: #fef2f2;
+}
+
+.ex-input {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  width: 100%;
+}
+
+.ex-textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 0.7rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.ex-btn {
+  margin-top: 0.75rem;
+  padding: 0.55rem 1.1rem;
+  border: none;
+  border-radius: 6px;
+  background: #4f46e5;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ex-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ex-feedback {
+  margin-top: 0.75rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.ex-feedback.ok {
+  background: #d1fae5;
+  color: #065f46;
+}
+.ex-feedback.bad {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.ex-feedback.info {
+  background: #eff6ff;
+  color: #1e40af;
+  font-weight: 400;
+  font-size: 0.85rem;
+}
+
+.step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.4rem 0;
+}
+
+.filename-tag {
+  display: inline-block;
+  font-family: ui-monospace, monospace;
+  background: #f3f4f6;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}

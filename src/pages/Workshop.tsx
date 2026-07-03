@@ -1,10 +1,13 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
+import { ModuleView } from '@/components/ModuleView'
 import { PageTransition } from '@/components/PageTransition'
+import { useModules } from '@/hooks/useModules'
 import { useParticipant } from '@/hooks/useParticipant'
 import { useParticipantWorkshopChannel } from '@/hooks/useParticipantWorkshopChannel'
 import type { WorkshopStatus } from '@/types'
+import '@/pages/Admin.css'
 
 /**
  * Vista principal del participante.
@@ -96,10 +99,18 @@ function LiveWorkshop(props: {
   initialUnlockedOrder: number
   initialStatus: WorkshopStatus
 }) {
-  // currentModule: por ahora null (sin navegación de módulos hasta la fase 5).
+  const { client, participantId } = props
+  const [openModule, setOpenModule] = useState<number | null>(null)
+
+  // Los módulos se cargan con el cliente del participante: RLS solo devuelve
+  // los desbloqueados (order_index <= unlocked_order).
+  const { modules } = useModules(client)
+
+  // El canal informa el order actual del módulo abierto para la Presence,
+  // y actualiza unlockedOrder/status en vivo al recibir el broadcast.
   const { unlockedOrder, status } = useParticipantWorkshopChannel({
     ...props,
-    currentModule: null,
+    currentModule: openModule,
   })
 
   if (status === 'finished') {
@@ -110,19 +121,49 @@ function LiveWorkshop(props: {
     )
   }
 
-  return (
-    <div>
-      <p>¡Hola, {props.name}!</p>
-      {unlockedOrder === 0 ? (
+  if (unlockedOrder === 0) {
+    return (
+      <div>
+        <p>¡Hola, {props.name}!</p>
         <p style={{ color: '#666' }}>
           ⏳ Esperando a que el facilitador desbloquee el primer módulo…
         </p>
-      ) : (
-        <p>
-          Módulos disponibles: <strong>{unlockedOrder}</strong>. (El contenido
-          aparecerá acá en la fase siguiente.)
-        </p>
-      )}
+      </div>
+    )
+  }
+
+  // Solo los módulos desbloqueados (defensa en profundidad: RLS ya filtra,
+  // pero además recortamos por unlockedOrder que llega por broadcast en vivo).
+  const available = modules.filter((m) => m.order_index <= unlockedOrder)
+  const current = available.find((m) => m.order_index === openModule) ?? null
+
+  if (current) {
+    return (
+      <div>
+        <button className="admin-btn secondary" onClick={() => setOpenModule(null)} style={{ marginBottom: '1rem' }}>
+          ← Volver a módulos
+        </button>
+        <ModuleView client={client} participantId={participantId} module={current} />
+      </div>
+    )
+  }
+
+  return (
+    <div>
+      <p>¡Hola, {props.name}! Elegí un módulo:</p>
+      {available.map((m) => (
+        <div
+          key={m.id}
+          className="workshop-item"
+          onClick={() => setOpenModule(m.order_index)}
+          style={{ cursor: 'pointer' }}
+        >
+          <span>
+            <strong>{m.order_index}.</strong> {m.title}
+          </span>
+          <span>→</span>
+        </div>
+      ))}
     </div>
   )
 }
