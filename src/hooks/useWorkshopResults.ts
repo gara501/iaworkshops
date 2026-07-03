@@ -17,13 +17,15 @@ export function useWorkshopResults(
   const [summaries, setSummaries] = useState<ParticipantSummary[]>([])
   const [loading, setLoading] = useState(true)
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (active: () => boolean) => {
     if (!workshopId) {
-      setSummaries([])
-      setLoading(false)
+      if (active()) {
+        setSummaries([])
+        setLoading(false)
+      }
       return
     }
-    setLoading(true)
+    if (active()) setLoading(true)
 
     const [modulesRes, exercisesRes, participantsRes] = await Promise.all([
       supabase.from('modules').select('*').order('order_index', { ascending: true }),
@@ -50,12 +52,18 @@ export function useWorkshopResults(
       responses = (data as Response[]) ?? []
     }
 
-    setSummaries(computeSummaries({ modules, exercises, participants, responses }))
-    setLoading(false)
+    if (active()) {
+      setSummaries(computeSummaries({ modules, exercises, participants, responses }))
+      setLoading(false)
+    }
   }, [workshopId])
 
   useEffect(() => {
-    load()
+    let active = true
+    load(() => active)
+    return () => {
+      active = false
+    }
   }, [load, version])
 
   return { summaries, loading }
