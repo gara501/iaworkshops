@@ -6,10 +6,21 @@
 //
 // Flujo:
 //   1. Recibe { exercise_id, participant_id, content }.
-//   2. Con service-role (salta RLS) lee el ejercicio → saca su eval_prompt.
-//   3. Llama a evaluarConIA (capa LLM desacoplada).
-//   4. Persiste el feedback (JSON) en responses.ai_feedback + is_correct=true.
-//   5. Devuelve el feedback estructurado al cliente.
+//   2. Con service-role (salta RLS) VALIDA que el participante exista, que su
+//      workshop esté activo y que el ejercicio pertenezca a un módulo
+//      desbloqueado — las mismas reglas que RLS aplica en el path normal.
+//   3. Lee el ejercicio → saca su eval_prompt.
+//   4. Llama a evaluarConIA (capa LLM desacoplada).
+//   5. Persiste el feedback (JSON) en responses.ai_feedback + is_correct=true.
+//   6. Devuelve el feedback estructurado al cliente.
+//
+// IMPORTANTE — por qué la validación vive acá y no en RLS:
+//   Esta función usa service-role, que BYPASSA Row Level Security. Es el único
+//   punto de la app donde el código elude RLS a propósito (para leer el
+//   eval_prompt y persistir a nombre del participante). Ese poder obliga a
+//   replicar a mano las reglas que RLS aplicaría sola: sin esto, cualquiera
+//   podría invocar la función con el participant_id de otro y marcarle
+//   ejercicios como completados con feedback arbitrario.
 //
 // Deploy:  supabase functions deploy evaluate-submission
 // Secreto: supabase secrets set GROQ_KEY=...   (o vía dashboard)
@@ -63,16 +74,44 @@ Deno.serve(async (req) => {
     Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!,
   )
 
-  // ── Traer el ejercicio y su prompt de evaluación (configurable por ejercicio)
+  // ── Autorización: replicamos a mano lo que RLS haría, porque service-role la
+  //    bypassa. El participante debe existir y su workshop estar activo.
+  const { data: participant, error: pErr } = await admin
+    .from('participants')
+    .select('id, workshop:workshops!inner(id, status, unlocked_order)')
+    .eq('id', participant_id)
+    .maybeSingle()
+
+  if (pErr || !participant) return json({ error: 'participant_not_found' }, 404)
+
+  // supabase-js tipa la relación !inner como array o objeto según el join;
+  // normalizamos para leer status/unlocked_order de forma segura.
+  const workshop = Array.isArray(participant.workshop)
+    ? participant.workshop[0]
+    : participant.workshop
+  if (!workshop || workshop.status !== 'active') {
+    return json({ error: 'workshop_not_active' }, 403)
+  }
+
+  // ── Traer el ejercicio junto al order_index de su módulo, para exigir que
+  //    esté DESBLOQUEADO en el workshop del participante (mismo criterio que la
+  //    policy participant_insert_own_responses).
   const { data: exercise, error: exErr } = await admin
     .from('exercises')
-    .select('type, expected_answer')
+    .select('type, expected_answer, module:modules!inner(order_index)')
     .eq('id', exercise_id)
     .maybeSingle()
 
   if (exErr || !exercise) return json({ error: 'exercise_not_found' }, 404)
   if (exercise.type !== 'autoria_archivo') {
     return json({ error: 'not_evaluable' }, 400)
+  }
+
+  const module = Array.isArray(exercise.module)
+    ? exercise.module[0]
+    : exercise.module
+  if (!module || module.order_index > workshop.unlocked_order) {
+    return json({ error: 'module_locked' }, 403)
   }
 
   const evalPrompt =

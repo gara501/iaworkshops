@@ -1,0 +1,50 @@
+/* Header global — sistema Warm Paper.
+   Full-width sobre superficie clara, separado del contenido por una fina línea
+   de marca (--brand). Sticky para que la marca acompañe el scroll. */
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    width: 100%;
+    background: var(--surface);
+    /* La línea inferior es el toque de color corporativo: fina, no invasiva. */
+    border-bottom: 3px solid var(--brand);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Contenedor centrado: alinea el logo con el ancho de lectura del contenido.
+   Un poco más ancho que --content-width para dar aire lateral al header. */
+.app-header__inner {
+    max-width: calc(var(--content-width) + var(--space-8) * 2);
+    padding: var(--space-3) var(--space-5);
+    display: flex;
+    align-items: center;
+}
+
+.app-header__brand {
+    display: inline-flex;
+    align-items: center;
+    /* El logo es el propio color de tinta; sin subrayado de <a>. */
+    text-decoration: none;
+    border-radius: var(--radius-sm);
+}
+.app-header__brand:hover {
+    text-decoration: none;
+}
+
+.app-header__logo {
+    display: block;
+    height: 28px;
+    width: auto;
+    /* El wordmark ya trae su color; nada que sobreescribir. */
+}
+
+@media (max-width: 640px) {
+    .app-header__inner {
+        padding: var(--space-3) var(--space-4);
+    }
+    .app-header__logo {
+        height: 24px;
+    }
+}

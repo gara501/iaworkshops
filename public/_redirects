@@ -1,0 +1,5 @@
+# Netlify SPA fallback — client-side routing (React Router).
+# Cualquier ruta que no exista como archivo estático sirve index.html con 200,
+# y React Router resuelve /login, /workshop, /admin, /admin/login en el cliente.
+# Sin esto, recargar una ruta profunda (F5 en /admin) daría 404 en el CDN.
+/*  /index.html  200

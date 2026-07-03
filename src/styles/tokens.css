@@ -29,6 +29,14 @@
   --accent-soft: #fdf6ec; /* fondo tenue del acento */
   --accent-ink: #ffffff; /* texto sobre el acento */
 
+  /* ── Color: marca corporativa (lima brillante) ──────────────────────────── */
+  /* Alta luminancia: SOLO funciona como FONDO con tinta oscura encima (contraste
+     ~13:1). Se usa como "marcador" editorial sobre palabras/elementos clave,
+     nunca como texto ni como fondo de bloques grandes (fatiga visual). El acento
+     de la app sigue siendo el ámbar; esto es un realce puntual. */
+  --brand: #c5ff02;
+  --brand-ink: var(--ink); /* tinta oscura: única combinación legible sobre --brand */
+
   /* ── Color: semántico ───────────────────────────────────────────────────── */
   --ok: #15803d; /* verde-700 */
   --ok-soft: #eaf5ee;
@@ -78,6 +86,9 @@
 
   /* ── Layout ─────────────────────────────────────────────────────────────── */
   --content-width: 760px;
+  /* Altura aproximada del header global (logo 28px + padding + borde de marca).
+     Se usa para descontarla en vistas que centran a pantalla completa. */
+  --header-height: 67px;
 
   /* ── Motion (sutil; ver prefers-reduced-motion en base.css) ─────────────── */
   --ease: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out expresivo pero corto */

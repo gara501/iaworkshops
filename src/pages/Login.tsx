@@ -62,7 +62,7 @@ export function Login() {
     <PageTransition>
       <div className="auth-shell">
         <form className="auth-card" onSubmit={handleSubmit}>
-          <h1>Entrar al taller</h1>
+          <h1>Entrar al <mark>taller</mark></h1>
           <p className="subtitle">Ingrese su nombre y el código del taller.</p>
 
           {error && <p className="auth-error">{error}</p>}

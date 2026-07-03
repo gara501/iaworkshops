@@ -85,6 +85,24 @@ select {
   outline-offset: 2px;
 }
 
+/* Marcador de marca: resalta palabras clave con el lima corporativo (--brand)
+   y tinta oscura encima (contraste ~13:1, AAA). Uso puntual sobre términos, no
+   sobre frases largas. El box-decoration-break hace que el fondo envuelva bien
+   el texto cuando salta de línea, con un leve respiro horizontal.
+
+   Uso:  <mark> o  class="brand-mark"
+     El taller cubre <mark>Claude Code</mark> de punta a punta. */
+mark,
+.brand-mark {
+  background: var(--brand);
+  color: var(--brand-ink);
+  padding: 0.05em 0.28em;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
 /* Accesibilidad: quien pida menos movimiento, lo recibe. Motion (JS) también
    lo respeta vía useReducedMotion, pero esto cubre transiciones CSS. */
 @media (prefers-reduced-motion: reduce) {

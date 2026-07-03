@@ -67,7 +67,7 @@ Copiá `.env.example` a `.env.local` y completá:
 | Variable                 | Descripción                                                        |
 | ------------------------ | ------------------------------------------------------------------ |
 | `VITE_SUPABASE_URL`      | URL del proyecto (Dashboard → Project Settings → API)              |
-| `VITE_SUPABASE_ANON_KEY` | Clave pública `anon` (se protege con Row Level Security)           |
+| `VITE_SUPABASE_PUBLISHABLE_KEY` | Clave pública `anon` (se protege con Row Level Security)           |
 
 > Solo las variables con prefijo `VITE_` quedan expuestas al frontend.
 > La `anon key` es pública por diseño; **nunca** pongas la `service_role` key

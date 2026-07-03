@@ -4,7 +4,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100vh;
+  /* Descuenta el header global para centrar en el espacio visible restante,
+     sin generar scroll de más. */
+  min-height: calc(100vh - var(--header-height));
   padding: var(--space-4);
 }
 
