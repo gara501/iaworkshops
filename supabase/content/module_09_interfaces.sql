@@ -16,7 +16,7 @@ cross join (values
   -- ── 1. quiz: elegir la interfaz según el escenario ──────────────────────
   (1, 'quiz'::exercise_type,
    'Qué interfaz para cada escenario',
-   E'Estás refactorizando un archivo grande y querés ir viendo el diff en vivo, línea por línea, mientras Claude propone cambios. ¿Qué interfaz encaja mejor?',
+   E'Está refactorizando un archivo grande y quiere ir viendo el diff en vivo, línea por línea, mientras Claude propone cambios. ¿Qué interfaz encaja mejor?',
    '{"multiple": false, "options": [
       {"id": "a", "text": "La integración con el IDE (VS Code / JetBrains): ves el diff en el editor, sobre el código, mientras se aplican los cambios"},
       {"id": "b", "text": "La app web desde el celular: es lo más cómodo para revisar código extenso"},
@@ -28,20 +28,20 @@ cross join (values
   -- ── 2. guiado_local: misma tarea en dos interfaces ──────────────────────
   (2, 'guiado_local'::exercise_type,
    'La misma tarea en dos interfaces',
-   'Elegí una tarea chica y hacela DOS veces, en dos interfaces distintas (p. ej. la CLI y la integración del IDE que uses). Compará la experiencia: velocidad, comodidad y qué información tenías más a mano en cada una.',
+   'Elija una tarea chica y hágala DOS veces, en dos interfaces distintas (p. ej. la CLI y la integración del IDE que use). Compare la experiencia: velocidad, comodidad y qué información tenía más a mano en cada una.',
    '{"steps": [
-      "Elegí una tarea chica y acotada (p. ej. \"agregá un campo a esta función y su test\")",
-      "Hacela en la interfaz A (p. ej. la CLI en la terminal) y cronometrá / anotá la sensación",
-      "Hacé la MISMA tarea en la interfaz B (p. ej. la integración del IDE)",
-      "Compará en 3 ejes: velocidad, comodidad, y qué información tenías más a mano (diff, terminal, árbol de archivos)",
-      "Anotá con cuál te sentiste más productivo PARA ESTA tarea — y por qué (no hay respuesta universal)"
+      "Elija una tarea chica y acotada (p. ej. \"agregue un campo a esta función y su test\")",
+      "Hágala en la interfaz A (p. ej. la CLI en la terminal) y cronometre / anote la sensación",
+      "Haga la MISMA tarea en la interfaz B (p. ej. la integración del IDE)",
+      "Compare en 3 ejes: velocidad, comodidad, y qué información tenía más a mano (diff, terminal, árbol de archivos)",
+      "Anote con cuál se sintió más productivo PARA ESTA tarea — y por qué (no hay respuesta universal)"
     ]}'::jsonb,
    null),
 
   -- ── 3. autoria_archivo (reflexión): tu mapa de interfaces ───────────────
   (3, 'autoria_archivo'::exercise_type,
    'Tu mapa de interfaces',
-   E'Reflexión corta (3-4 líneas), no hay "respuesta correcta". A partir de lo que probaste, documentá en qué casos de TU propio flujo de trabajo usarías cada interfaz de ahora en más.\n\nEscribí una línea por interfaz (CLI / IDE / web u otra), con un caso concreto tuyo:\n- "CLI cuando…"\n- "IDE cuando…"\n- "Web/otra cuando…"\n\nSé específico con tu contexto real, no genérico.',
+   E'Reflexión corta (3-4 líneas), no hay "respuesta correcta". A partir de lo que probó, documente en qué casos de SU propio flujo de trabajo usaría cada interfaz de ahora en más.\n\nEscriba una línea por interfaz (CLI / IDE / web u otra), con un caso concreto suyo:\n- "CLI cuando…"\n- "IDE cuando…"\n- "Web/otra cuando…"\n\nSea específico con su contexto real, no genérico.',
    E'{"filename": "mi-mapa-de-interfaces.md", "min_length": 100, "template": "# Mi mapa de interfaces\\n\\n- CLI cuando: \\n- IDE cuando: \\n- Web / otra cuando: \\n"}'::jsonb,
    null)
 ) as v(order_index, type, title, prompt, config, expected_answer)

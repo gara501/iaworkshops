@@ -38,21 +38,21 @@ cross join (values
 
   -- ── 3. guiado_local: inspeccionar y limpiar contexto en vivo ─────────────
   (3, 'guiado_local'::exercise_type,
-   'Observá el contexto en una sesión real',
-   'En una sesión de Claude Code trabajando en una tarea real, inspeccioná cuánto contexto llevás usado, forzá una limpieza/compresión y compará el comportamiento antes y después. Anotá qué notaste distinto.',
+   'Observe el contexto en una sesión real',
+   'En una sesión de Claude Code trabajando en una tarea real, inspeccione cuánto contexto lleva usado, fuerce una limpieza/compresión y compare el comportamiento antes y después. Anote qué notó distinto.',
    '{"steps": [
-      "Iniciá una sesión y trabajá en una tarea real que implique leer varios archivos y correr algún comando",
-      "Pedile a Claude Code que te muestre cuánto contexto llevás usado (o usá el comando correspondiente, p. ej. /context)",
-      "Anotá el porcentaje o los tokens de contexto usados en ese momento",
-      "Forzá una limpieza o compresión de contexto (p. ej. /compact o /clear)",
-      "Enviá un nuevo mensaje relacionado con la tarea y observá cómo cambia la respuesta"
+      "Inicie una sesión y trabaje en una tarea real que implique leer varios archivos y correr algún comando",
+      "Pídale a Claude Code que le muestre cuánto contexto lleva usado (o use el comando correspondiente, p. ej. /context)",
+      "Anote el porcentaje o los tokens de contexto usados en ese momento",
+      "Fuerce una limpieza o compresión de contexto (p. ej. /compact o /clear)",
+      "Envíe un nuevo mensaje relacionado con la tarea y observe cómo cambia la respuesta"
     ]}'::jsonb,
    null),
 
   -- ── 4. calculo: estimación de espacio restante ──────────────────────────
   (4, 'calculo'::exercise_type,
-   'Estimá el contexto restante',
-   'Escenario: tu ventana de contexto es de 200.000 tokens. Ya usaste 120.000 en archivos leídos y 45.000 en historial de conversación. ¿Cuántos tokens te quedan libres? (Respondé solo el número, en tokens. Pensá también: ¿entraría un archivo de 50.000 tokens más?)',
+   'Estime el contexto restante',
+   'Escenario: su ventana de contexto es de 200.000 tokens. Ya usó 120.000 en archivos leídos y 45.000 en historial de conversación. ¿Cuántos tokens le quedan libres? (Responda solo el número, en tokens. Piense también: ¿entraría un archivo de 50.000 tokens más?)',
    '{"input_type": "number", "unit": "tokens"}'::jsonb,
    '{"value": 35000, "tolerance": 0}'::jsonb)
 ) as v(order_index, type, title, prompt, config, expected_answer)

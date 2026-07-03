@@ -26,21 +26,21 @@ cross join (values
 
   -- ── 2. autoria_archivo: escribir una spec breve ─────────────────────────
   (2, 'autoria_archivo'::exercise_type,
-   'Escribí una spec',
-   E'Escribí una spec breve para esta feature. Lo que se evalúa es que los criterios de aceptación sean VERIFICABLES (no ambiguos) y que cubras los casos borde relevantes.\n\nFEATURE: función `applyCoupon(cart, code)` para el carrito de Nimbus.\n- Un cupón tiene un porcentaje de descuento y una fecha de expiración.\n- Reglas: solo un cupón por carrito; no se aplica a carritos vacíos; un cupón expirado se rechaza; el descuento nunca deja el total por debajo de 0.\n\nEscribí: (a) requisitos en una línea cada uno, y (b) criterios de aceptación testeables (formato dado ENTRADA → RESULTADO ESPERADO), incluyendo casos borde.',
+   'Escriba una spec',
+   E'Escriba una spec breve para esta feature. Lo que se evalúa es que los criterios de aceptación sean VERIFICABLES (no ambiguos) y que cubra los casos borde relevantes.\n\nFEATURE: función `applyCoupon(cart, code)` para el carrito de Nimbus.\n- Un cupón tiene un porcentaje de descuento y una fecha de expiración.\n- Reglas: solo un cupón por carrito; no se aplica a carritos vacíos; un cupón expirado se rechaza; el descuento nunca deja el total por debajo de 0.\n\nEscriba: (a) requisitos en una línea cada uno, y (b) criterios de aceptación testeables (formato dado ENTRADA → RESULTADO ESPERADO), incluyendo casos borde.',
    E'{"filename": "spec-apply-coupon.md", "min_length": 180, "template": "# Spec — applyCoupon\\n\\n## Requisitos\\n\\n- \\n\\n## Criterios de aceptación\\n\\n- [ ] ENTRADA:  → ESPERADO: \\n\\n## Casos borde\\n\\n- [ ] \\n"}'::jsonb,
    null),
 
   -- ── 3. guiado_local: generar desde la spec y validar ────────────────────
   (3, 'guiado_local'::exercise_type,
-   'Generá desde la spec y validá',
-   'Usá la spec que escribiste para que Claude Code genere la implementación, y después corré un mecanismo de validación (tests o checklist) que confirme si cumple lo especificado. Documentá si hubo que iterar y por qué.',
+   'Genere desde la spec y valide',
+   'Use la spec que escribió para que Claude Code genere la implementación, y después corra un mecanismo de validación (tests o checklist) que confirme si cumple lo especificado. Documente si hubo que iterar y por qué.',
    '{"steps": [
-      "Pasale la spec a Claude Code y pedile que genere la implementación guiándose SOLO por ella",
-      "Pedile también los tests derivados de los criterios de aceptación (o escribí un checklist a partir de ellos)",
-      "Corré los tests / recorré el checklist y anotá cuáles pasan y cuáles no",
-      "Si algo no cumple, iterá: ¿fue el código, o la spec era ambigua? Corregí lo que corresponda",
-      "Documentá: cuántas iteraciones hicieron falta y si el problema estuvo en la generación o en la spec"
+      "Pásele la spec a Claude Code y pídale que genere la implementación guiándose SOLO por ella",
+      "Pídale también los tests derivados de los criterios de aceptación (o escriba un checklist a partir de ellos)",
+      "Corra los tests / recorra el checklist y anote cuáles pasan y cuáles no",
+      "Si algo no cumple, itere: ¿fue el código, o la spec era ambigua? Corrija lo que corresponda",
+      "Documente: cuántas iteraciones hicieron falta y si el problema estuvo en la generación o en la spec"
     ]}'::jsonb,
    null)
 ) as v(order_index, type, title, prompt, config, expected_answer)

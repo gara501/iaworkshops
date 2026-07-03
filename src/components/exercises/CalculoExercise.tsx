@@ -65,7 +65,7 @@ export function CalculoExercise({ exercise, existing, onSave }: Props) {
               <CheckPulse>✓</CheckPulse> ¡Correcto!
             </span>
           ) : (
-            '✗ Incorrecto. Revisá tu cálculo.'
+            '✗ Incorrecto. Revise su cálculo.'
           )}
         </Reveal>
       )}

@@ -70,8 +70,8 @@ export function UnlockControls({ workshop, onChange }: Props) {
       {status !== 'active' && (
         <p style={{ color: '#888', fontSize: '0.85rem', marginTop: '0.75rem' }}>
           {status === 'draft'
-            ? 'Activá el workshop para que los participantes puedan entrar.'
-            : 'El workshop está finalizado. Los participantes no pueden entrar.'}
+            ? 'Active el taller para que los participantes puedan entrar.'
+            : 'El taller está finalizado. Los participantes no pueden entrar.'}
         </p>
       )}
     </section>

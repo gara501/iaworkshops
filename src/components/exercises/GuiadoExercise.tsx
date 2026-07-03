@@ -69,7 +69,7 @@ export function GuiadoExercise({ exercise, existing, onSave }: Props) {
       </button>
 
       {!allChecked && (
-        <p className="hint">Marcá todos los pasos para poder completar el ejercicio.</p>
+        <p className="hint">Marque todos los pasos para poder completar el ejercicio.</p>
       )}
     </div>
   )

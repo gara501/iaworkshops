@@ -45,7 +45,7 @@ export function Workshop() {
       if (!active) return
 
       if (error || !data || data.status !== 'active') {
-        setNotice('El workshop ya no está activo. Volvé a ingresar cuando el facilitador lo reactive.')
+        setNotice('El taller ya no está activo. Vuelva a ingresar cuando el facilitador lo reactive.')
         logout()
         setTimeout(() => navigate('/login', { replace: true }), 1800)
         return

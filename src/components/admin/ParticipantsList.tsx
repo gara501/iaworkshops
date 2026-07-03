@@ -15,7 +15,7 @@ export function ParticipantsList({ connected }: Props) {
       {connected.length === 0 ? (
         <p style={{ color: '#888', margin: 0 }}>
           Nadie conectado todavía. Cuando los participantes entren con el código,
-          aparecerán acá en tiempo real.
+          aparecerán aquí en tiempo real.
         </p>
       ) : (
         <ul style={{ listStyle: 'none', padding: 0, margin: 0 }}>

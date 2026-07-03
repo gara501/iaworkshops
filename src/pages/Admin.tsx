@@ -81,7 +81,7 @@ export function Admin() {
             <p>Cargando…</p>
           ) : workshops.length === 0 ? (
             <p style={{ color: '#888', margin: 0 }}>
-              No hay workshops todavía. Creá uno arriba.
+              No hay talleres todavía. Cree uno arriba.
             </p>
           ) : (
             workshops.map((w) => (

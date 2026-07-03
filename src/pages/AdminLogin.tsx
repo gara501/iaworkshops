@@ -45,7 +45,7 @@ export function AdminLogin() {
       <div className="auth-shell">
         <form className="auth-card" onSubmit={handleSubmit}>
           <h1>Acceso facilitador</h1>
-          <p className="subtitle">Ingresá con tu cuenta de administrador.</p>
+          <p className="subtitle">Ingrese con su cuenta de administrador.</p>
 
           {error && <p className="auth-error">{error}</p>}
 

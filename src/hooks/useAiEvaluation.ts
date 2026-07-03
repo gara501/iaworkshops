@@ -53,15 +53,15 @@ export function useAiEvaluation(client: SupabaseClient | null, participantId: st
 function messageFor(kind?: string): string {
   switch (kind) {
     case 'timeout':
-      return 'La evaluación tardó demasiado. Probá reintentar.'
+      return 'La evaluación tardó demasiado. Pruebe reintentar.'
     case 'network':
     case 'http':
-      return 'No pudimos contactar al evaluador. Revisá tu conexión y reintentá.'
+      return 'No pudimos contactar al evaluador. Revise su conexión y reintente.'
     case 'parse':
-      return 'El evaluador devolvió una respuesta inesperada. Reintentá.'
+      return 'El evaluador devolvió una respuesta inesperada. Reintente.'
     case 'config':
-      return 'El evaluador no está configurado. Avisale al facilitador.'
+      return 'El evaluador no está configurado. Avise al facilitador.'
     default:
-      return 'No se pudo evaluar. Reintentá en un momento.'
+      return 'No se pudo evaluar. Reintente en un momento.'
   }
 }

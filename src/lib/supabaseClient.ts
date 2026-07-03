@@ -8,7 +8,7 @@ const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 if (!supabaseUrl || !supabaseKey) {
   throw new Error(
     'Faltan variables de entorno de Supabase. ' +
-      'Copiá .env.example a .env y completá VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY.',
+      'Copie .env.example a .env y complete VITE_SUPABASE_URL y VITE_SUPABASE_PUBLISHABLE_KEY.',
   )
 }
 

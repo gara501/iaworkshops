@@ -9,10 +9,10 @@ import '@/components/AuthForm.css'
 
 // Mensajes claros por cada estado de error que devuelve la RPC.
 const ERROR_MESSAGES: Record<RedeemError, string> = {
-  invalid_code: 'El código no es válido. Revisalo e intentá de nuevo.',
-  invalid_name: 'Ingresá tu nombre para continuar.',
-  not_started: 'El workshop todavía no comenzó. Esperá a que el facilitador lo active.',
-  finished: 'Este workshop ya finalizó.',
+  invalid_code: 'El código no es válido. Revíselo e intente de nuevo.',
+  invalid_name: 'Ingrese su nombre para continuar.',
+  not_started: 'El taller todavía no comenzó. Espere a que el facilitador lo active.',
+  finished: 'Este taller ya finalizó.',
 }
 
 /** Vista de acceso del participante: nombre + código compartido del workshop. */
@@ -40,7 +40,7 @@ export function Login() {
     setSubmitting(false)
 
     if (rpcError) {
-      setError('No pudimos conectar con el servidor. Intentá de nuevo.')
+      setError('No pudimos conectar con el servidor. Intente de nuevo.')
       return
     }
 
@@ -62,13 +62,13 @@ export function Login() {
     <PageTransition>
       <div className="auth-shell">
         <form className="auth-card" onSubmit={handleSubmit}>
-          <h1>Entrar al workshop</h1>
-          <p className="subtitle">Ingresá tu nombre y el código del taller.</p>
+          <h1>Entrar al taller</h1>
+          <p className="subtitle">Ingrese su nombre y el código del taller.</p>
 
           {error && <p className="auth-error">{error}</p>}
 
           <div className="auth-field">
-            <label htmlFor="name">Tu nombre</label>
+            <label htmlFor="name">Su nombre</label>
             <input
               id="name"
               value={name}

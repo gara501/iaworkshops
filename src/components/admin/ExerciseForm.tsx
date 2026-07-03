@@ -100,7 +100,7 @@ export function ExerciseForm({ moduleId, editing, nextOrder, onSave, onCancel }:
       case 'quiz': {
         const opts = options.filter((o) => o.text.trim())
         if (opts.length < 2) return { error: 'Un quiz necesita al menos 2 opciones.' }
-        if (correct.length === 0) return { error: 'Marcá al menos una opción correcta.' }
+        if (correct.length === 0) return { error: 'Marque al menos una opción correcta.' }
         return {
           ...base,
           config: { options: opts, multiple } satisfies QuizConfig,
@@ -108,7 +108,7 @@ export function ExerciseForm({ moduleId, editing, nextOrder, onSave, onCancel }:
         }
       }
       case 'calculo': {
-        if (!expectedValue.trim()) return { error: 'Definí la respuesta esperada.' }
+        if (!expectedValue.trim()) return { error: 'Defina la respuesta esperada.' }
         const value = inputType === 'number' ? Number(expectedValue) : expectedValue.trim()
         if (inputType === 'number' && Number.isNaN(value))
           return { error: 'La respuesta numérica no es válida.' }
@@ -133,7 +133,7 @@ export function ExerciseForm({ moduleId, editing, nextOrder, onSave, onCancel }:
         }
       case 'guiado_local': {
         const cleanSteps = steps.map((s) => s.trim()).filter(Boolean)
-        if (cleanSteps.length === 0) return { error: 'Agregá al menos un paso.' }
+        if (cleanSteps.length === 0) return { error: 'Agregue al menos un paso.' }
         return {
           ...base,
           config: { steps: cleanSteps } satisfies GuiadoConfig,

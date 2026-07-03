@@ -44,7 +44,7 @@ export function ResultsTable({ summaries, workshopTitle }: Props) {
 
         {summaries.length === 0 ? (
           <p style={{ color: '#888', margin: 0 }}>
-            Todavía no hay participantes con resultados en este workshop.
+            Todavía no hay participantes con resultados en este taller.
           </p>
         ) : (
           <table className="progress-table">

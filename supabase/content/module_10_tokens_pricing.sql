@@ -15,31 +15,31 @@ from modules m
 cross join (values
   -- ── 1. calculo: costo de una sesión con contexto acumulado ──────────────
   (1, 'calculo'::exercise_type,
-   'Estimá el costo de la sesión',
-   E'Escenario con precios redondos: entrada = US$3 por millón de tokens, salida = US$15 por millón.\n\nEs una sesión de 5 mensajes. El contexto se acumula: en cada mensaje se re-envía TODO el historial previo como entrada.\n- Mensaje 1: 10.000 tokens de entrada. Cada mensaje suma 10.000 más al contexto (msg2 = 20.000, msg3 = 30.000, msg4 = 40.000, msg5 = 50.000).\n- Salida: 2.000 tokens en CADA uno de los 5 mensajes.\n\n¿Cuál es el costo total aproximado de la sesión, en dólares? (Respondé solo el número, p. ej. 0.60. Fijate qué pesa más: ¿la entrada acumulada o la salida?)',
+   'Estime el costo de la sesión',
+   E'Escenario con precios redondos: entrada = US$3 por millón de tokens, salida = US$15 por millón.\n\nEs una sesión de 5 mensajes. El contexto se acumula: en cada mensaje se re-envía TODO el historial previo como entrada.\n- Mensaje 1: 10.000 tokens de entrada. Cada mensaje suma 10.000 más al contexto (msg2 = 20.000, msg3 = 30.000, msg4 = 40.000, msg5 = 50.000).\n- Salida: 2.000 tokens en CADA uno de los 5 mensajes.\n\n¿Cuál es el costo total aproximado de la sesión, en dólares? (Responda solo el número, p. ej. 0.60. Fíjese qué pesa más: ¿la entrada acumulada o la salida?)',
    '{"input_type": "number", "unit": "USD"}'::jsonb,
    '{"value": 0.60, "tolerance": 0.05}'::jsonb),
 
   -- ── 2. guiado_local: revisar las métricas reales de tu sesión ───────────
   (2, 'guiado_local'::exercise_type,
-   'Mirá tus métricas reales',
-   'Revisá las métricas de uso reales de tu sesión de trabajo de hoy: buscá dónde Claude Code expone esta información y anotá qué fue lo que más contexto/costo generó.',
+   'Mire sus métricas reales',
+   'Revise las métricas de uso reales de su sesión de trabajo de hoy: busque dónde Claude Code expone esta información y anote qué fue lo que más contexto/costo generó.',
    '{"steps": [
-      "Buscá dónde Claude Code muestra el uso (p. ej. /context para el contexto de la sesión, o /cost / el panel de uso de tu cuenta)",
-      "Anotá el contexto usado y, si está disponible, el costo o los tokens de la sesión",
-      "Identificá el mayor consumidor: ¿un archivo enorme leído? ¿el output de un comando ruidoso? ¿una sesión que nunca se limpió?",
-      "Pensá una acción concreta que lo habría reducido (p. ej. /clear a tiempo, delegar a un subagente, no volcar logs enteros)",
-      "Anotá el hallazgo y la acción correctiva"
+      "Busque dónde Claude Code muestra el uso (p. ej. /context para el contexto de la sesión, o /cost / el panel de uso de su cuenta)",
+      "Anote el contexto usado y, si está disponible, el costo o los tokens de la sesión",
+      "Identifique el mayor consumidor: ¿un archivo enorme leído? ¿el output de un comando ruidoso? ¿una sesión que nunca se limpió?",
+      "Piense una acción concreta que lo habría reducido (p. ej. /clear a tiempo, delegar a un subagente, no volcar logs enteros)",
+      "Anote el hallazgo y la acción correctiva"
     ]}'::jsonb,
    null),
 
   -- ── 3. quiz (multiple): qué reduce el costo efectivo ────────────────────
   (3, 'quiz'::exercise_type,
    '¿Qué reduce el costo efectivo?',
-   'De estas prácticas, ¿cuáles ayudan a REDUCIR el costo efectivo de trabajar con Claude Code? (marcá todas las que apliquen)',
+   'De estas prácticas, ¿cuáles ayudan a REDUCIR el costo efectivo de trabajar con Claude Code? (marque todas las que apliquen)',
    '{"multiple": true, "options": [
       {"id": "a", "text": "Reutilizar contexto cacheado (prompt caching): lo ya enviado se cobra más barato en llamadas siguientes"},
-      {"id": "b", "text": "Sesiones más cortas y enfocadas, limpiando el contexto cuando cambiás de tarea"},
+      {"id": "b", "text": "Sesiones más cortas y enfocadas, limpiando el contexto cuando cambia de tarea"},
       {"id": "c", "text": "Delegar a subagentes las tareas que \"ensucian\" el contexto principal (exploraciones extensas), para que solo vuelva la conclusión"},
       {"id": "d", "text": "Dejar crecer el contexto indefinidamente sin limpiarlo nunca"},
       {"id": "e", "text": "Volcar logs y outputs completos de comandos al hilo, por las dudas"}

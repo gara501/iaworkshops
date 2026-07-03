@@ -16,7 +16,7 @@ cross join (values
   -- ── 1. quiz: por qué delegar una exploración a un subagente ─────────────
   (1, 'quiz'::exercise_type,
    '¿Por qué delegar una exploración a un subagente?',
-   'Necesitás explorar un codebase grande para responder una pregunta puntual (p. ej. "¿dónde se valida el login?"). ¿Por qué puede convenir delegar esa exploración a un subagente en vez de hacerla en el hilo principal?',
+   'Necesita explorar un codebase grande para responder una pregunta puntual (p. ej. "¿dónde se valida el login?"). ¿Por qué puede convenir delegar esa exploración a un subagente en vez de hacerla en el hilo principal?',
    '{"multiple": false, "options": [
       {"id": "a", "text": "Porque el subagente es un modelo más potente y responde mejor"},
       {"id": "b", "text": "Porque el subagente explora en su propia ventana de contexto y solo devuelve la conclusión: el hilo principal no se llena de archivos y logs intermedios"},
@@ -27,21 +27,21 @@ cross join (values
 
   -- ── 2. autoria_archivo: definir un subagente ────────────────────────────
   (2, 'autoria_archivo'::exercise_type,
-   'Definí un subagente',
-   E'Definí un subagente para este rol. Acotá bien el scope y escribí un prompt de sistema claro: la clave es que haga UNA cosa bien y que sepas por qué le das (o le negás) cada herramienta.\n\nROL: "security-reviewer" — revisa cambios de código buscando SOLO problemas de seguridad (inyección, secretos hardcodeados, validación de input, manejo de auth). No opina de estilo ni de performance.\n- Debe poder LEER código y buscar en el repo, pero NO modificar archivos.\n- Devuelve una lista priorizada de hallazgos, cada uno con archivo:línea y severidad.\n\nEscribí la definición del subagente: frontmatter (name, description, tools) y el prompt de sistema.',
+   'Defina un subagente',
+   E'Defina un subagente para este rol. Acote bien el scope y escriba un prompt de sistema claro: la clave es que haga UNA cosa bien y que sepa por qué le da (o le niega) cada herramienta.\n\nROL: "security-reviewer" — revisa cambios de código buscando SOLO problemas de seguridad (inyección, secretos hardcodeados, validación de input, manejo de auth). No opina de estilo ni de performance.\n- Debe poder LEER código y buscar en el repo, pero NO modificar archivos.\n- Devuelve una lista priorizada de hallazgos, cada uno con archivo:línea y severidad.\n\nEscriba la definición del subagente: frontmatter (name, description, tools) y el prompt de sistema.',
    E'{"filename": "security-reviewer.md", "min_length": 150, "template": "---\\nname: security-reviewer\\ndescription: \\ntools: \\n---\\n\\n## Rol\\n\\n## Qué revisar (y qué ignorar)\\n\\n## Formato de salida\\n"}'::jsonb,
    null),
 
   -- ── 3. guiado_local: invocación explícita vs. delegación automática ─────
   (3, 'guiado_local'::exercise_type,
    'Explícito vs. automático',
-   'Creá el subagente real en el proyecto y probalo de dos formas: primero invocándolo explícitamente, y después dejando que Claude Code lo delegue solo en una tarea que lo amerite. Compará ambas experiencias.',
+   'Cree el subagente real en el proyecto y pruébelo de dos formas: primero invocándolo explícitamente, y después dejando que Claude Code lo delegue solo en una tarea que lo amerite. Compare ambas experiencias.',
    '{"steps": [
-      "Creá el subagente en la carpeta que corresponde (p. ej. .claude/agents/<nombre>.md) con name, description y tools",
-      "Iniciá una sesión nueva para que quede registrado",
-      "INVOCACIÓN EXPLÍCITA: pedile a Claude que use ese subagente para revisar un cambio concreto, y observá que corre aislado",
-      "DELEGACIÓN AUTOMÁTICA: planteá una tarea donde la descripción del subagente debería hacer que Claude lo delegue solo, sin nombrarlo",
-      "Compará: ¿se delegó solo cuando correspondía? ¿La conclusión volvió al hilo principal sin arrastrar todo el ruido intermedio? Anotá las diferencias"
+      "Cree el subagente en la carpeta que corresponde (p. ej. .claude/agents/<nombre>.md) con name, description y tools",
+      "Inicie una sesión nueva para que quede registrado",
+      "INVOCACIÓN EXPLÍCITA: pídale a Claude que use ese subagente para revisar un cambio concreto, y observe que corre aislado",
+      "DELEGACIÓN AUTOMÁTICA: plantee una tarea donde la descripción del subagente debería hacer que Claude lo delegue solo, sin nombrarlo",
+      "Compare: ¿se delegó solo cuando correspondía? ¿La conclusión volvió al hilo principal sin arrastrar todo el ruido intermedio? Anote las diferencias"
     ]}'::jsonb,
    null)
 ) as v(order_index, type, title, prompt, config, expected_answer)

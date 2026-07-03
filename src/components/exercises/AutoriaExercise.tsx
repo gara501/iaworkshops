@@ -73,7 +73,7 @@ export function AutoriaExercise({ exercise, existing, participantId, client }: P
         value={text}
         disabled={loading}
         onChange={(e) => setText(e.target.value)}
-        placeholder={config.template ? '' : 'Escribí tu contenido acá…'}
+        placeholder={config.template ? '' : 'Escriba su contenido aquí…'}
       />
 
       {config.min_length != null && (
@@ -91,7 +91,7 @@ export function AutoriaExercise({ exercise, existing, participantId, client }: P
       </button>
 
       {loading && (
-        <div className="ex-feedback info">⏳ La IA está revisando tu archivo…</div>
+        <div className="ex-feedback info">⏳ La IA está revisando su archivo…</div>
       )}
 
       {status === 'error' && (

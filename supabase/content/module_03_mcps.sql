@@ -25,21 +25,21 @@ cross join (values
 
   -- ── 2. guiado_local: conectar un MCP server real ────────────────────────
   (2, 'guiado_local'::exercise_type,
-   'Conectá un MCP server real',
-   'Conectá un MCP server siguiendo la documentación oficial y usalo para completar una tarea concreta en esta sesión. Elegí uno simple para la demo (por ejemplo el de filesystem, o algún servicio público de prueba).',
+   'Conecte un MCP server real',
+   'Conecte un MCP server siguiendo la documentación oficial y úselo para completar una tarea concreta en esta sesión. Elija uno simple para la demo (por ejemplo el de filesystem, o algún servicio público de prueba).',
    '{"steps": [
-      "Elegí un MCP server simple (p. ej. filesystem, o uno público de prueba) y buscá su comando/URL de conexión en la doc oficial",
-      "Agregalo con `claude mcp add <nombre> ...` (o editá el archivo de settings correspondiente)",
-      "Iniciá/reiniciá la sesión y verificá que aparece conectado (p. ej. `claude mcp list` o `/mcp`)",
-      "Pedile a Claude que use una herramienta expuesta por ese server para resolver algo concreto",
-      "Anotá qué herramientas del server aparecieron disponibles y qué tarea resolviste con una de ellas"
+      "Elija un MCP server simple (p. ej. filesystem, o uno público de prueba) y busque su comando/URL de conexión en la doc oficial",
+      "Agréguelo con `claude mcp add <nombre> ...` (o edite el archivo de settings correspondiente)",
+      "Inicie/reinicie la sesión y verifique que aparece conectado (p. ej. `claude mcp list` o `/mcp`)",
+      "Pídale a Claude que use una herramienta expuesta por ese server para resolver algo concreto",
+      "Anote qué herramientas del server aparecieron disponibles y qué tarea resolvió con una de ellas"
     ]}'::jsonb,
    null),
 
   -- ── 3. autoria_archivo: redactar la config de conexión ───────────────────
   (3, 'autoria_archivo'::exercise_type,
-   'Redactá la configuración de un MCP server',
-   E'Escribí la configuración para conectar un MCP server, en el formato de settings que corresponde. Que sea coherente y completa para este caso de uso.\n\nCASO: querés conectar un MCP server de filesystem que exponga SOLO la carpeta de un proyecto, para que Claude pueda leer y escribir ahí.\n- El server se levanta con el paquete oficial vía npx.\n- La ruta permitida es `/Users/tu-usuario/proyectos/nimbus`.\n- Nombrá el server `nimbus-fs`.\n\nEscribí el bloque de configuración (JSON) tal como iría en el archivo de settings de MCP.',
+   'Redacte la configuración de un MCP server',
+   E'Escriba la configuración para conectar un MCP server, en el formato de settings que corresponde. Que sea coherente y completa para este caso de uso.\n\nCASO: quiere conectar un MCP server de filesystem que exponga SOLO la carpeta de un proyecto, para que Claude pueda leer y escribir ahí.\n- El server se levanta con el paquete oficial vía npx.\n- La ruta permitida es `/Users/tu-usuario/proyectos/nimbus`.\n- Nombre el server `nimbus-fs`.\n\nEscriba el bloque de configuración (JSON) tal como iría en el archivo de settings de MCP.',
    E'{"filename": ".mcp.json", "min_length": 80, "template": "{\\n  \\"mcpServers\\": {\\n    \\"\\": {\\n      \\"command\\": \\"\\",\\n      \\"args\\": []\\n    }\\n  }\\n}\\n"}'::jsonb,
    null)
 ) as v(order_index, type, title, prompt, config, expected_answer)
