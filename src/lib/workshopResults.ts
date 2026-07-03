@@ -15,7 +15,15 @@ export function parseAiFeedback(raw: string | null): AiFeedback | null {
   try {
     const parsed = JSON.parse(raw)
     if (typeof parsed?.puntaje !== 'number') return null
-    return parsed as AiFeedback
+    // Normaliza los arrays: los consumidores (ParticipantDetail) hacen .length
+    // sobre ellos, así que garantizamos el shape aunque el JSON venga incompleto.
+    return {
+      puntaje: parsed.puntaje,
+      fortalezas: Array.isArray(parsed.fortalezas) ? parsed.fortalezas : [],
+      sugerencias_de_mejora: Array.isArray(parsed.sugerencias_de_mejora)
+        ? parsed.sugerencias_de_mejora
+        : [],
+    }
   } catch {
     return null
   }

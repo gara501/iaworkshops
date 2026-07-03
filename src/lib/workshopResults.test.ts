@@ -41,6 +41,14 @@ describe('parseAiFeedback', () => {
     expect(parseAiFeedback('no-json')).toBeNull()
     expect(parseAiFeedback(null)).toBeNull()
   })
+  it('normaliza a [] los arrays faltantes o mal tipados (evita crash en .length)', () => {
+    const raw = JSON.stringify({ puntaje: 75 }) // sin fortalezas ni sugerencias
+    expect(parseAiFeedback(raw)).toEqual({
+      puntaje: 75,
+      fortalezas: [],
+      sugerencias_de_mejora: [],
+    })
+  })
 })
 
 describe('computeSummaries', () => {
