@@ -60,6 +60,8 @@ export function ModuleView({ client, participantId, module }: Props) {
             exercise={ex}
             existing={byExercise[ex.id] ?? null}
             onSave={saveResponse}
+            client={client}
+            participantId={participantId}
           />
         ))
       )}

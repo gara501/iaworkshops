@@ -94,6 +94,15 @@ export interface CalculoAnswer {
   value: number | string
   tolerance?: number
 }
+/**
+ * Para autoría: el prompt de evaluación es configurable POR ejercicio (cada
+ * módulo evalúa cosas distintas). Vive acá, en expected_answer, que es el
+ * hogar semántico de "criterio de corrección". Si falta, la función usa un
+ * prompt genérico por defecto.
+ */
+export interface AutoriaAnswer {
+  eval_prompt?: string
+}
 
 /** content por tipo: lo que entrega el participante. */
 export interface QuizContent {
@@ -119,8 +128,19 @@ export interface Exercise {
   title: string | null
   prompt: string
   config: ExerciseConfig
-  expected_answer: QuizAnswer | CalculoAnswer | null
+  expected_answer: QuizAnswer | CalculoAnswer | AutoriaAnswer | null
   created_at: string
+}
+
+/**
+ * Feedback estructurado de la IA para ejercicios de autoría. Se serializa como
+ * JSON string en responses.ai_feedback. La forma es proveedor-agnóstica: no
+ * refleja el shape de Groq, sino lo que la UI necesita pintar.
+ */
+export interface AiFeedback {
+  puntaje: number // 0-100
+  fortalezas: string[]
+  sugerencias_de_mejora: string[]
 }
 
 /** Fila de la tabla responses. */

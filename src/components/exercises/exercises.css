@@ -70,6 +70,11 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+.ex-btn.secondary {
+  background: transparent;
+  color: #4f46e5;
+  border: 1px solid #4f46e5;
+}
 
 .ex-feedback {
   margin-top: 0.75rem;
