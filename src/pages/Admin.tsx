@@ -5,6 +5,7 @@ import { PageTransition } from '@/components/PageTransition'
 import { ExerciseManager } from '@/components/admin/ExerciseManager'
 import { ParticipantsList } from '@/components/admin/ParticipantsList'
 import { ProgressTable } from '@/components/admin/ProgressTable'
+import { ResultsTable } from '@/components/admin/ResultsTable'
 import { UnlockControls } from '@/components/admin/UnlockControls'
 import { WorkshopCreator } from '@/components/admin/WorkshopCreator'
 import { useAdminSession } from '@/hooks/useAdminSession'
@@ -12,6 +13,7 @@ import { useAdminWorkshopChannel } from '@/hooks/useAdminWorkshopChannel'
 import { useModules } from '@/hooks/useModules'
 import { useWorkshopAdmin } from '@/hooks/useWorkshopAdmin'
 import { useWorkshopProgress } from '@/hooks/useWorkshopProgress'
+import { useWorkshopResults } from '@/hooks/useWorkshopResults'
 import { supabase } from '@/lib/supabaseClient'
 import type { UnlockChangedPayload, Workshop } from '@/types'
 import '@/pages/Admin.css'
@@ -36,6 +38,7 @@ export function Admin() {
   const { connected, broadcastUnlock, responsesVersion } =
     useAdminWorkshopChannel(selectedId)
   const { rows } = useWorkshopProgress(selectedId, responsesVersion)
+  const { summaries } = useWorkshopResults(selectedId, responsesVersion)
 
   async function handleLogout() {
     await supabase.auth.signOut()
@@ -102,6 +105,7 @@ export function Admin() {
             <UnlockControls workshop={selected} onChange={handleUnlockChange} />
             <ParticipantsList connected={connected} />
             <ProgressTable rows={rows} connectedCount={connected.length} />
+            <ResultsTable summaries={summaries} workshopTitle={selected.title} />
           </>
         )}
 
