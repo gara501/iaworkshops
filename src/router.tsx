@@ -1,6 +1,8 @@
 import { AnimatePresence } from 'motion/react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 
+import { RequireAdmin } from '@/components/RequireAdmin'
+import { RequireParticipant } from '@/components/RequireParticipant'
 import { Admin } from '@/pages/Admin'
 import { AdminLogin } from '@/pages/AdminLogin'
 import { Login } from '@/pages/Login'
@@ -24,11 +26,25 @@ export function AppRoutes() {
 
         {/* Participante */}
         <Route path="/login" element={<Login />} />
-        <Route path="/workshop" element={<Workshop />} />
+        <Route
+          path="/workshop"
+          element={
+            <RequireParticipant>
+              <Workshop />
+            </RequireParticipant>
+          }
+        />
 
         {/* Admin */}
         <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin" element={<Admin />} />
+        <Route
+          path="/admin"
+          element={
+            <RequireAdmin>
+              <Admin />
+            </RequireAdmin>
+          }
+        />
       </Routes>
     </AnimatePresence>
   )

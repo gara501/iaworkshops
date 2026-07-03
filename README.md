@@ -82,15 +82,19 @@ Copiá `.env.example` a `.env.local` y completá:
 | `npm run preview` | Sirve el build de producción localmente     |
 | `npm run lint`    | Linter                                      |
 
+## Base de datos
+
+El schema, las políticas de RLS y el seed de los 11 módulos viven en
+[`supabase/`](./supabase/README.md). Ver ese README para el modelo de datos
+y cómo aplicar las migraciones.
+
 ## Estado actual
 
-Fase de **scaffold**. Ya listo:
-
 - ✅ Proyecto Vite + React + TypeScript con estructura escalable
-- ✅ Cliente de Supabase configurado (sin schema todavía)
+- ✅ Cliente de Supabase configurado
 - ✅ Routing con las 4 rutas base (placeholders)
 - ✅ Framer Motion + componente de transición de página
+- ✅ Schema de base de datos: tablas, RLS (Nivel B) y seed de los 11 módulos
 
-Pendiente (fases siguientes): schema de base de datos, lógica de negocio,
-diseño visual, ejercicios e integración con la API de Claude para feedback
-automático.
+Pendiente (fases siguientes): lógica de negocio, diseño visual, carga de
+ejercicios e integración con la API de Claude para feedback automático.

@@ -1,11 +1,14 @@
 import { BrowserRouter } from 'react-router-dom'
 
+import { ParticipantProvider } from '@/components/ParticipantProvider'
 import { AppRoutes } from '@/router'
 
 export function App() {
   return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
+    <ParticipantProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </ParticipantProvider>
   )
 }
