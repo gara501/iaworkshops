@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
+import { Reveal } from '@/components/motion'
 import { useAiEvaluation } from '@/hooks/useAiEvaluation'
 import type {
   AiFeedback,
@@ -76,7 +77,7 @@ export function AutoriaExercise({ exercise, existing, participantId, client }: P
       />
 
       {config.min_length != null && (
-        <p style={{ fontSize: '0.8rem', color: tooShort ? '#991b1b' : '#6b7280', margin: '0.4rem 0 0' }}>
+        <p className="hint" style={{ color: tooShort ? 'var(--bad)' : undefined }}>
           {text.trim().length} / {config.min_length} caracteres mínimos
         </p>
       )}
@@ -111,15 +112,15 @@ export function AutoriaExercise({ exercise, existing, participantId, client }: P
 function FeedbackCard({ fb }: { fb: AiFeedback }) {
   const tone = fb.puntaje >= 70 ? 'ok' : fb.puntaje >= 40 ? 'info' : 'bad'
   return (
-    <div className={`ex-feedback ${tone}`}>
-      <div style={{ fontWeight: 600, fontSize: '1.05rem' }}>
+    <Reveal className={`ex-feedback ${tone}`}>
+      <div style={{ fontWeight: 600, fontSize: 'var(--text-lg)', fontFamily: 'var(--font-serif)' }}>
         Puntaje: {fb.puntaje}/100
       </div>
 
       {fb.fortalezas.length > 0 && (
-        <div style={{ marginTop: '0.6rem' }}>
+        <div style={{ marginTop: 'var(--space-3)' }}>
           <strong>✓ Fortalezas</strong>
-          <ul style={{ margin: '0.3rem 0 0', paddingLeft: '1.2rem' }}>
+          <ul style={{ margin: 'var(--space-1) 0 0', paddingLeft: '1.2rem' }}>
             {fb.fortalezas.map((s, i) => (
               <li key={i}>{s}</li>
             ))}
@@ -128,15 +129,15 @@ function FeedbackCard({ fb }: { fb: AiFeedback }) {
       )}
 
       {fb.sugerencias_de_mejora.length > 0 && (
-        <div style={{ marginTop: '0.6rem' }}>
+        <div style={{ marginTop: 'var(--space-3)' }}>
           <strong>→ Sugerencias de mejora</strong>
-          <ul style={{ margin: '0.3rem 0 0', paddingLeft: '1.2rem' }}>
+          <ul style={{ margin: 'var(--space-1) 0 0', paddingLeft: '1.2rem' }}>
             {fb.sugerencias_de_mejora.map((s, i) => (
               <li key={i}>{s}</li>
             ))}
           </ul>
         </div>
       )}
-    </div>
+    </Reveal>
   )
 }

@@ -45,6 +45,10 @@ export function AppRoutes() {
             </RequireAdmin>
           }
         />
+
+        {/* Catch-all: cualquier ruta desconocida vuelve al acceso participante.
+            Evita la "pantalla en blanco" cuando se escribe mal una URL. */}
+        <Route path="*" element={<Navigate to="/login" replace />} />
       </Routes>
     </AnimatePresence>
   )

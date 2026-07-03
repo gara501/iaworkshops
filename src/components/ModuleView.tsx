@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import { ExerciseRenderer } from '@/components/exercises/ExerciseRenderer'
+import { motion, listContainer, listItem } from '@/components/motion'
 import { useResponses } from '@/hooks/useResponses'
 import type { Exercise, Module } from '@/types'
 
@@ -42,28 +43,31 @@ export function ModuleView({ client, participantId, module }: Props) {
 
   return (
     <div>
-      <h2 style={{ marginBottom: '0.25rem' }}>
+      <h2 style={{ marginBottom: 'var(--space-1)' }}>
         {module.order_index}. {module.title}
       </h2>
       {module.description && (
-        <p style={{ color: '#666', marginTop: 0 }}>{module.description}</p>
+        <p style={{ color: 'var(--ink-soft)', marginTop: 0 }}>{module.description}</p>
       )}
 
       {loading ? (
-        <p>Cargando ejercicios…</p>
+        <p style={{ color: 'var(--ink-soft)' }}>Cargando ejercicios…</p>
       ) : exercises.length === 0 ? (
-        <p style={{ color: '#888' }}>Este módulo todavía no tiene ejercicios.</p>
+        <p style={{ color: 'var(--ink-muted)' }}>Este módulo todavía no tiene ejercicios.</p>
       ) : (
-        exercises.map((ex) => (
-          <ExerciseRenderer
-            key={ex.id}
-            exercise={ex}
-            existing={byExercise[ex.id] ?? null}
-            onSave={saveResponse}
-            client={client}
-            participantId={participantId}
-          />
-        ))
+        <motion.div variants={listContainer} initial="hidden" animate="show">
+          {exercises.map((ex) => (
+            <motion.div key={ex.id} variants={listItem}>
+              <ExerciseRenderer
+                exercise={ex}
+                existing={byExercise[ex.id] ?? null}
+                onSave={saveResponse}
+                client={client}
+                participantId={participantId}
+              />
+            </motion.div>
+          ))}
+        </motion.div>
       )}
     </div>
   )

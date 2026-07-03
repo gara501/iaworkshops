@@ -1,0 +1,187 @@
+/* Vista del participante — sistema Warm Paper. */
+
+.ws-shell {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-5);
+}
+
+.ws-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.ws-title {
+  margin: 0;
+}
+
+.ws-greeting {
+  color: var(--ink-soft);
+  margin: 0 0 var(--space-5);
+}
+
+/* Botón "salir" / secundario del header */
+.ws-ghost-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.ws-ghost-btn:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+/* ── Barra de progreso del taller ─────────────────────────────────────────── */
+.ws-progress {
+  margin-bottom: var(--space-5);
+}
+.ws-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  margin-bottom: var(--space-2);
+}
+.ws-progress-track {
+  height: 8px;
+  background: var(--surface-sunken);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.ws-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+}
+
+/* ── Lista de módulos ─────────────────────────────────────────────────────── */
+.ws-modules {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.ws-module {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+}
+
+/* Desbloqueado: clickable, reacciona al hover. */
+.ws-module.unlocked {
+  cursor: pointer;
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+.ws-module.unlocked:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Bloqueado: atenuado, contenido con blur, no clickable. */
+.ws-module.locked {
+  cursor: not-allowed;
+  background: var(--surface-soft);
+  border-style: dashed;
+}
+.ws-module.locked .ws-module-body {
+  filter: blur(3px);
+  opacity: 0.55;
+  user-select: none;
+}
+
+.ws-module-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  min-width: 1.5rem;
+}
+
+.ws-module-body {
+  flex: 1;
+  min-width: 0;
+}
+.ws-module-name {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  color: var(--ink);
+}
+.ws-module-desc {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+  margin-top: 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ws-module-status {
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  color: var(--ink-muted);
+}
+.ws-module.unlocked .ws-module-status {
+  color: var(--accent);
+}
+
+/* ── Estado de espera / vacío ─────────────────────────────────────────────── */
+.ws-waiting {
+  text-align: center;
+  padding: var(--space-8) var(--space-5);
+  color: var(--ink-soft);
+}
+.ws-waiting-icon {
+  font-size: 2.5rem;
+  margin-bottom: var(--space-3);
+}
+
+/* ── Detalle de módulo (volver) ───────────────────────────────────────────── */
+.ws-back-btn {
+  border: none;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: var(--space-4);
+}
+.ws-back-btn:hover {
+  color: var(--accent-hover);
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .ws-shell {
+    padding: var(--space-5) var(--space-4);
+  }
+  .ws-module {
+    padding: var(--space-3) var(--space-4);
+    gap: var(--space-3);
+  }
+  .ws-module-desc {
+    -webkit-line-clamp: 3;
+  }
+}

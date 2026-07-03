@@ -1,81 +1,96 @@
-/* Estilos funcionales mínimos para formularios de acceso.
-   El diseño pulido es de la fase siguiente. */
+/* Formularios de acceso (login participante y admin) — sistema Warm Paper. */
 
 .auth-shell {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 100vh;
-  padding: 1rem;
+  padding: var(--space-4);
 }
 
 .auth-card {
   width: 100%;
-  max-width: 380px;
-  padding: 2rem;
-  border: 1px solid #ddd;
-  border-radius: 10px;
+  max-width: 400px;
+  padding: var(--space-6);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
 }
 
 .auth-card h1 {
-  margin: 0 0 0.25rem;
-  font-size: 1.4rem;
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-2xl);
 }
 
 .auth-card p.subtitle {
-  margin: 0 0 1.5rem;
-  color: #666;
-  font-size: 0.9rem;
+  margin: 0 0 var(--space-5);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
 }
 
 .auth-field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 1rem;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
 }
 
 .auth-field label {
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   font-weight: 600;
+  color: var(--ink-soft);
 }
 
 .auth-field input {
-  padding: 0.6rem 0.7rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 1rem;
+  padding: var(--space-3) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.auth-field input:focus {
+  border-color: var(--accent);
 }
 
 .auth-button {
   width: 100%;
-  padding: 0.7rem;
+  padding: var(--space-3);
   border: none;
-  border-radius: 6px;
-  background: #4f46e5;
-  color: white;
-  font-size: 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: var(--text-base);
   font-weight: 600;
   cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
-
+.auth-button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.auth-button:active:not(:disabled) {
+  transform: translateY(1px);
+}
 .auth-button:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
 .auth-error {
-  margin: 0 0 1rem;
-  padding: 0.6rem 0.7rem;
-  border-radius: 6px;
-  background: #fee2e2;
-  color: #991b1b;
-  font-size: 0.88rem;
+  margin: 0 0 var(--space-4);
+  padding: var(--space-3) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--bad-soft);
+  color: var(--bad);
+  font-size: var(--text-sm);
+  border: 1px solid color-mix(in srgb, var(--bad) 25%, transparent);
 }
 
 .auth-hint {
-  margin-top: 1rem;
-  font-size: 0.8rem;
-  color: #888;
+  margin-top: var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
   text-align: center;
 }

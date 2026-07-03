@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { CheckPulse, Reveal } from '@/components/motion'
 import { validateQuiz } from '@/lib/exerciseValidation'
 import type {
   Exercise,
@@ -56,7 +57,7 @@ export function QuizExercise({ exercise, existing, onSave }: Props) {
         return (
           <label
             key={opt.id}
-            className={`opt-row ${showCorrect ? 'correct' : ''} ${showWrong ? 'incorrect' : ''}`}
+            className={`opt-row ${result !== null ? 'locked' : ''} ${showCorrect ? 'correct' : ''} ${showWrong ? 'incorrect' : ''}`}
           >
             <input
               type={config.multiple ? 'checkbox' : 'radio'}
@@ -75,9 +76,15 @@ export function QuizExercise({ exercise, existing, onSave }: Props) {
           Responder
         </button>
       ) : (
-        <div className={`ex-feedback ${result ? 'ok' : 'bad'}`}>
-          {result ? '✓ ¡Correcto!' : '✗ Incorrecto. La respuesta correcta está marcada en verde.'}
-        </div>
+        <Reveal className={`ex-feedback ${result ? 'ok' : 'bad'}`}>
+          {result ? (
+            <span>
+              <CheckPulse>✓</CheckPulse> ¡Correcto!
+            </span>
+          ) : (
+            '✗ Incorrecto. La respuesta correcta está marcada en verde.'
+          )}
+        </Reveal>
       )}
     </div>
   )

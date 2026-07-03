@@ -1,5 +1,6 @@
 import { useState } from 'react'
 
+import { CheckPulse, Reveal } from '@/components/motion'
 import { validateCalculo } from '@/lib/exerciseValidation'
 import type {
   CalculoAnswer,
@@ -58,9 +59,15 @@ export function CalculoExercise({ exercise, existing, onSave }: Props) {
           Verificar
         </button>
       ) : (
-        <div className={`ex-feedback ${result ? 'ok' : 'bad'}`}>
-          {result ? '✓ ¡Correcto!' : '✗ Incorrecto. Revisá tu cálculo.'}
-        </div>
+        <Reveal className={`ex-feedback ${result ? 'ok' : 'bad'}`}>
+          {result ? (
+            <span>
+              <CheckPulse>✓</CheckPulse> ¡Correcto!
+            </span>
+          ) : (
+            '✗ Incorrecto. Revisá tu cálculo.'
+          )}
+        </Reveal>
       )}
     </div>
   )

@@ -47,11 +47,9 @@ export function GuiadoExercise({ exercise, existing, onSave }: Props) {
   return (
     <div>
       {config.steps.map((step, i) => (
-        <label key={i} className="step-row">
+        <label key={i} className={`step-row ${checked[i] ? 'done' : ''}`}>
           <input type="checkbox" checked={checked[i]} onChange={() => toggle(i)} />
-          <span style={{ textDecoration: checked[i] ? 'line-through' : 'none' }}>
-            {step}
-          </span>
+          <span>{step}</span>
         </label>
       ))}
 
@@ -71,9 +69,7 @@ export function GuiadoExercise({ exercise, existing, onSave }: Props) {
       </button>
 
       {!allChecked && (
-        <p style={{ fontSize: '0.8rem', color: '#6b7280', marginTop: '0.4rem' }}>
-          Marcá todos los pasos para poder completar el ejercicio.
-        </p>
+        <p className="hint">Marcá todos los pasos para poder completar el ejercicio.</p>
       )}
     </div>
   )

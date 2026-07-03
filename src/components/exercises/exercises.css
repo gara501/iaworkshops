@@ -1,115 +1,186 @@
-/* Estilos funcionales de ejercicios (lado participante). Sin pulir. */
+/* Estilos de ejercicios (lado participante) — sistema Warm Paper. */
 
 .exercise-card {
-  border: 1px solid #e2e2e2;
-  border-radius: 10px;
-  padding: 1.25rem 1.5rem;
-  margin-bottom: 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5) var(--space-5);
+  margin-bottom: var(--space-5);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.exercise-card:hover {
+  box-shadow: var(--shadow);
+  border-color: var(--line-strong);
 }
 
 .exercise-card h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1.05rem;
+  margin: 0 0 var(--space-2);
 }
 
 .exercise-prompt {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-4);
   white-space: pre-wrap;
+  color: var(--ink-soft);
 }
 
+/* ── Opciones de quiz ─────────────────────────────────────────────────────── */
 .opt-row {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 0.7rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  margin-bottom: 0.5rem;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  margin-bottom: var(--space-2);
   cursor: pointer;
+  background: var(--surface);
+  transition: border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
 }
-
+.opt-row:hover {
+  border-color: var(--line-strong);
+  background: var(--surface-soft);
+}
+.opt-row:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
 .opt-row.correct {
-  border-color: #10b981;
-  background: #ecfdf5;
+  border-color: var(--ok);
+  background: var(--ok-soft);
 }
 .opt-row.incorrect {
-  border-color: #ef4444;
-  background: #fef2f2;
+  border-color: var(--bad);
+  background: var(--bad-soft);
+}
+/* Una vez respondido, no invita más al hover. */
+.opt-row.locked {
+  cursor: default;
+}
+.opt-row.locked:hover {
+  transform: none;
 }
 
 .ex-input {
-  padding: 0.55rem 0.7rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 1rem;
+  padding: var(--space-3) var(--space-3);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
   width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.ex-input:focus {
+  border-color: var(--accent);
 }
 
 .ex-textarea {
   width: 100%;
-  min-height: 180px;
-  padding: 0.7rem;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-family: ui-monospace, monospace;
-  font-size: 0.9rem;
+  min-height: 200px;
+  padding: var(--space-4);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.55;
   resize: vertical;
+  background: var(--surface);
+  color: var(--ink);
+  transition: border-color var(--dur-fast) var(--ease);
+}
+.ex-textarea:focus {
+  border-color: var(--accent);
 }
 
+/* ── Botones ──────────────────────────────────────────────────────────────── */
 .ex-btn {
-  margin-top: 0.75rem;
-  padding: 0.55rem 1.1rem;
-  border: none;
-  border-radius: 6px;
-  background: #4f46e5;
-  color: white;
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-ink);
   font-weight: 600;
   cursor: pointer;
+  transition: background var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.ex-btn:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.ex-btn:active:not(:disabled) {
+  transform: translateY(1px);
 }
 .ex-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 .ex-btn.secondary {
   background: transparent;
-  color: #4f46e5;
-  border: 1px solid #4f46e5;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.ex-btn.secondary:hover:not(:disabled) {
+  background: var(--accent-soft);
 }
 
+/* ── Feedback ─────────────────────────────────────────────────────────────── */
 .ex-feedback {
-  margin-top: 0.75rem;
-  padding: 0.55rem 0.7rem;
-  border-radius: 6px;
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
   font-weight: 600;
+  border: 1px solid transparent;
 }
 .ex-feedback.ok {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 25%, transparent);
 }
 .ex-feedback.bad {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--bad-soft);
+  color: var(--bad);
+  border-color: color-mix(in srgb, var(--bad) 25%, transparent);
 }
 .ex-feedback.info {
-  background: #eff6ff;
-  color: #1e40af;
+  background: var(--info-soft);
+  color: var(--info);
+  border-color: color-mix(in srgb, var(--info) 20%, transparent);
   font-weight: 400;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
+/* ── Pasos de guiado ──────────────────────────────────────────────────────── */
 .step-row {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
-  padding: 0.4rem 0;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+}
+.step-row span {
+  transition: color var(--dur-fast) var(--ease);
+}
+.step-row.done span {
+  color: var(--ink-muted);
+  text-decoration: line-through;
 }
 
 .filename-tag {
   display: inline-block;
-  font-family: ui-monospace, monospace;
-  background: #f3f4f6;
-  padding: 0.15rem 0.5rem;
-  border-radius: 6px;
-  font-size: 0.85rem;
-  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-2);
+  color: var(--ink-soft);
+}
+
+.hint {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-top: var(--space-2);
 }
