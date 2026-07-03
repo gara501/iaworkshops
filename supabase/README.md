@@ -7,7 +7,8 @@ supabase/
 ├── migrations/
 │   ├── 0001_init_schema.sql        # enums, tablas, FKs, índices
 │   ├── 0002_rls_policies.sql       # Row Level Security (Nivel B)
-│   └── 0003_shared_access_code.sql # código compartido por workshop + RPC de login
+│   ├── 0003_shared_access_code.sql # código compartido por workshop + RPC de login
+│   └── 0004_realtime_responses.sql # habilita Postgres Changes sobre responses
 ├── seed.sql                        # los 11 módulos (sin ejercicios)
 └── README.md
 ```

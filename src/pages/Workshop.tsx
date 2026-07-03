@@ -3,31 +3,37 @@ import { useNavigate } from 'react-router-dom'
 
 import { PageTransition } from '@/components/PageTransition'
 import { useParticipant } from '@/hooks/useParticipant'
+import { useParticipantWorkshopChannel } from '@/hooks/useParticipantWorkshopChannel'
+import type { WorkshopStatus } from '@/types'
 
 /**
  * Vista principal del participante.
  *
- * Al entrar, revalida contra el backend que el workshop siga activo: cubre el
- * caso en que el facilitador finaliza el workshop mientras el participante
- * tiene la pestaña abierta. Si ya no está activo → logout + vuelta al login.
+ * - Al entrar, valida contra el backend que el workshop exista y esté activo.
+ * - Se suscribe al canal del workshop: recibe el broadcast de desbloqueo y
+ *   actualiza en vivo cuántos módulos están disponibles, sin recargar.
  * (El contenido de los módulos es de la fase siguiente.)
  */
 export function Workshop() {
   const navigate = useNavigate()
   const { session, client, logout } = useParticipant()
+
   const [checking, setChecking] = useState(true)
   const [notice, setNotice] = useState<string | null>(null)
+  const [initial, setInitial] = useState<{
+    unlockedOrder: number
+    status: WorkshopStatus
+  } | null>(null)
 
+  // Validación + carga del estado inicial del workshop.
   useEffect(() => {
     if (!session || !client) return
     let active = true
 
-    async function revalidate() {
-      // Con el header x-participant-id, RLS solo devuelve el workshop propio
-      // si sigue visible para el participante.
+    async function load() {
       const { data, error } = await client!
         .from('workshops')
-        .select('status')
+        .select('unlocked_order, status')
         .eq('id', session!.workshopId)
         .maybeSingle()
 
@@ -39,10 +45,11 @@ export function Workshop() {
         setTimeout(() => navigate('/login', { replace: true }), 1800)
         return
       }
+      setInitial({ unlockedOrder: data.unlocked_order, status: data.status })
       setChecking(false)
     }
 
-    revalidate()
+    load()
     return () => {
       active = false
     }
@@ -62,12 +69,60 @@ export function Workshop() {
 
         {checking && !notice ? (
           <p>Cargando…</p>
-        ) : (
-          <p>
-            ¡Hola, {session?.name}! Los módulos aparecerán acá. (Contenido: fase siguiente)
-          </p>
-        )}
+        ) : initial && session && client ? (
+          <LiveWorkshop
+            client={client}
+            workshopId={session.workshopId}
+            participantId={session.participantId}
+            name={session.name}
+            initialUnlockedOrder={initial.unlockedOrder}
+            initialStatus={initial.status}
+          />
+        ) : null}
       </main>
     </PageTransition>
+  )
+}
+
+/**
+ * Subcomponente que solo se monta cuando ya hay sesión + estado inicial válidos,
+ * para poder llamar al hook de canal con valores garantizados (no condicional).
+ */
+function LiveWorkshop(props: {
+  client: NonNullable<ReturnType<typeof useParticipant>['client']>
+  workshopId: string
+  participantId: string
+  name: string
+  initialUnlockedOrder: number
+  initialStatus: WorkshopStatus
+}) {
+  // currentModule: por ahora null (sin navegación de módulos hasta la fase 5).
+  const { unlockedOrder, status } = useParticipantWorkshopChannel({
+    ...props,
+    currentModule: null,
+  })
+
+  if (status === 'finished') {
+    return (
+      <p className="auth-error" style={{ marginTop: '1rem' }}>
+        El facilitador finalizó el workshop. ¡Gracias por participar!
+      </p>
+    )
+  }
+
+  return (
+    <div>
+      <p>¡Hola, {props.name}!</p>
+      {unlockedOrder === 0 ? (
+        <p style={{ color: '#666' }}>
+          ⏳ Esperando a que el facilitador desbloquee el primer módulo…
+        </p>
+      ) : (
+        <p>
+          Módulos disponibles: <strong>{unlockedOrder}</strong>. (El contenido
+          aparecerá acá en la fase siguiente.)
+        </p>
+      )}
+    </div>
   )
 }

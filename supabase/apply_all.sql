@@ -197,6 +197,17 @@ $$;
 
 grant execute on function redeem_access_code(text, text) to anon;
 
+-- ────────────────────────── 0004: Realtime en responses ────────────────────
+do $$
+begin
+  if not exists (
+    select 1 from pg_publication_tables
+    where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'responses'
+  ) then
+    alter publication supabase_realtime add table responses;
+  end if;
+end $$;
+
 -- ────────────────────────── seed: 11 módulos ───────────────────────────────
 insert into modules (order_index, title, description, primary_exercise_type) values
   (1,  'Context Management', 'Cómo Claude Code gestiona la ventana de contexto: qué carga, cuándo resume y cómo mantener sesiones largas sin perder información clave.', 'quiz'),
