@@ -163,3 +163,34 @@ export interface UnlockChangedPayload {
   unlocked_order: number
   status: WorkshopStatus
 }
+
+// ─── Resultados agregados (revisión post-workshop) ──────────────────────────
+
+/** Aciertos en ejercicios auto-corregibles (quiz + calculo). */
+export interface AutoScore {
+  correct: number
+  answered: number
+}
+
+/** Agregado de feedback de IA (ejercicios de autoría). */
+export interface AiSummary {
+  avgPuntaje: number | null
+  count: number
+}
+
+/** Una respuesta ya resuelta contra su ejercicio y módulo (sin lookup extra). */
+export interface ResponseDetail {
+  exercise: Exercise
+  moduleOrder: number
+  response: Response
+}
+
+/** Fila del resumen por participante + payload para la vista de detalle. */
+export interface ParticipantSummary {
+  participant: { id: string; name: string }
+  modulesCompleted: number
+  totalModules: number
+  autoScore: AutoScore
+  ai: AiSummary
+  detail: ResponseDetail[]
+}
